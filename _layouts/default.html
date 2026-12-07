@@ -36,16 +36,18 @@
       localStorage.setItem("lang", zh ? "zh" : "en");
     });
     // Fetch a public GoatCounter count. Event paths may be stored with or without a leading slash.
-    function gcCount(path, el) {
+    // Resolves to a number (0 if the path has no count yet). Rejects on a network or server error.
+    function gcCount(path) {
       var base = "https://{{ site.goatcounter }}.goatcounter.com/counter/";
       var tries = [path];
       if (path.charAt(0) !== "/") tries.push("/" + path);
-      (function next() {
-        if (!tries.length) { el.textContent = "0"; return; }
-        fetch(base + encodeURIComponent(tries.shift()) + ".json")
-          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-          .then(function (d) { el.textContent = d.count; })
-          .catch(next);
+      return (function next() {
+        if (!tries.length) return Promise.resolve(0);
+        return fetch(base + encodeURIComponent(tries.shift()) + ".json").then(function (r) {
+          if (r.status === 404) return next();
+          if (!r.ok) throw new Error(r.status);
+          return r.json().then(function (d) { return Number(String(d.count).replace(/\D/g, "")); });
+        });
       })();
     }
   </script>

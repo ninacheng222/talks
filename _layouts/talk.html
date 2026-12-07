@@ -14,16 +14,13 @@ layout: default
     {% include bi.html en=page.event zh=page.event_zh %} · {{ page.date | date: "%Y-%m-%d" }}
     {% if page.location %}· {% include bi.html en=page.location zh=page.location_zh %}{% endif %}
     {% if page.language %}· {% include bi.html en=page.language zh=page.language_zh %}{% endif %}
+    · <span class="stat" role="img" tabindex="0" data-en="paw prints" data-zh="個腳印">{% include icon.html name="paw" %}<b id="views">–</b></span>
+    · <span class="stat" role="img" tabindex="0" data-en="downloads" data-zh="次下載">{% include icon.html name="download" %}<b id="downloads">–</b></span>
   </p>
 
   {% if page.tags %}
   <p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>
   {% endif %}
-
-  <p class="stats">
-    <span class="pill"><b id="views">–</b> {% include bi.html en="views" zh="瀏覽" %}</span>
-    <span class="pill"><b id="downloads">–</b> {% include bi.html en="downloads" zh="下載" %}</span>
-  </p>
 
   <div class="content">{{ content }}</div>
 
@@ -79,9 +76,22 @@ layout: default
         }
       });
     });
+    // Tooltip text for the icon-only stats. It follows the page language.
+    function label() {
+      var lang = document.documentElement.lang === "zh-Hant" ? "zh" : "en";
+      document.querySelectorAll(".stat").forEach(function (el) {
+        el.dataset.tip = el.querySelector("b").textContent + " " + el.dataset[lang];
+        el.setAttribute("aria-label", el.dataset.tip);
+      });
+    }
+    label();
+    new MutationObserver(label).observe(document.documentElement, { attributeFilter: ["lang"] });
     window.addEventListener("load", function () {
-      gcCount(location.pathname, document.getElementById("views"));
-      gcCount("download/" + slug, document.getElementById("downloads"));
+      function show(id, path) {
+        gcCount(path).then(function (n) { document.getElementById(id).textContent = n; label(); });
+      }
+      show("views", location.pathname);
+      show("downloads", "download/" + slug);
     });
   })();
 </script>

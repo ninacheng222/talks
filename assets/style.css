@@ -42,6 +42,8 @@ html[lang="en"] [data-lang="zh"], html[lang="zh-Hant"] [data-lang="en"] { displa
 .card-title { font-family:var(--serif); font-size:1.2rem; font-weight:600; line-height:1.35; }
 .card-event { color:var(--muted); font-size:.9rem; }
 
+.visitors { margin-top:2.5rem; text-align:center; color:var(--muted); font-size:.9rem; }
+
 /* Tags */
 .tags { margin-top:.25rem; }
 .tags span { display:inline-block; font-size:.75rem; padding:.1rem .6rem; margin:0 .35rem .35rem 0;
@@ -52,10 +54,14 @@ html[lang="en"] [data-lang="zh"], html[lang="zh-Hant"] [data-lang="en"] { displa
 .back:hover { color:var(--accent); }
 .talk h1 { font-family:var(--serif); font-size:2.25rem; line-height:1.25; margin:.25rem 0 .5rem; }
 .meta { color:var(--muted); margin:.25rem 0 .75rem; }
-.stats { margin:1rem 0; }
-.pill { display:inline-block; padding:.25rem .85rem; margin-right:.5rem; border:1px solid var(--line);
-        border-radius:999px; background:var(--card); color:var(--muted); font-size:.9rem; }
-.pill b { color:var(--fg); }
+.stat { white-space:nowrap; cursor:default; }
+.stat b { font-weight:600; }
+.stat { position:relative; }
+.stat:hover::after, .stat:focus::after { content:attr(data-tip); position:absolute; left:50%; bottom:calc(100% + .35rem);
+  transform:translateX(-50%); padding:.15rem .6rem; border-radius:8px; background:var(--fg); color:var(--bg); font-size:.75rem; }
+.icon { width:1.1em; height:1.1em; margin-right:.1em; vertical-align:-.18em; fill:none; stroke:currentColor;
+        stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.icon.solid { fill:var(--fg); stroke:none; }
 .content { margin:1.5rem 0; font-size:1.05rem; }
 .button { display:inline-block; padding:.65rem 1.4rem; border-radius:999px; background:var(--accent);
           color:#fff; text-decoration:none; font-weight:600; box-shadow:0 2px 8px rgba(var(--accent-rgb),.15); }
