@@ -4,6 +4,9 @@ title: "Coffee Chat 101: From Cold Messages to Meaningful Connections"
 event: aitian
 event_zh: AI展
 date: 2026-11-10
+location: Online
+location_zh: 線上
+tags: [career, networking, coffee-chat]
 pdf: slides.pdf
 pdf_en: slides-en.pdf
 links:
@@ -15,4 +18,10 @@ links:
     url: https://aitian.dev/meetup.html#2026-11-10
 ---
 
-<!-- TODO: add the abstract in English and Chinese. See _template/index.md. -->
+<div data-lang="en" markdown="1">
+How do you run a coffee chat, and how do you turn a cold message into a real connection? This talk shares the lessons and tips I have picked up from more than 50 coffee chats. It starts with a mindset of curiosity rather than taking, then walks through what to do before, during, and after a chat. You will learn where to find the right people, how to write a first message (with a template), what to ask, and how to follow up with a sincere thank-you and updates worth sharing. These slides are a simplified version. I showed many screenshots in the live talk, and I removed them here for privacy.
+</div>
+
+<div data-lang="zh" markdown="1">
+要怎麼做 Coffee Chat？如何把一封 cold message 轉化成一個真實的連結？這場演講分享我的 coffee chat 心得與技巧，內容來自我超過 50 場的實戰經驗。從「好奇而非索取」的心態出發，帶你走過聊前、聊中、聊後的做法：去哪裡找到對的人聊、第一封邀請訊息的範本、常用的提問清單，以及如何用感謝與真實的近況更新延續這段關係。這裡的投影片是簡化版，演講當天我分享了許多截圖，基於隱私已經拿掉。
+</div>
