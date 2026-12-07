@@ -5,7 +5,7 @@ event: LINE Developers Meetup
 date: 2021-03-19
 location: GIS NTU Convention Center
 location_zh: 台大集思會館
-tags: [NLP, Search, RecSys, MLOps, uplift-modeling]
+tags: [NLP, Search, MLOps, uplift-modeling]
 pdf: slides.pdf
 links:
   - name: Official slides
