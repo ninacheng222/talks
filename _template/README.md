@@ -1,6 +1,6 @@
 # How to add a talk
 
-1. Copy this folder to `sessions/YYYY-MM-event-topic/`.
+1. Copy this folder to `sessions/YYYY-MM-DD-event-topic/`.
 2. Rename nothing. Keep `index.md`.
 3. Edit `index.md`.
 4. Put the PDF in the same folder. Name it `slides.pdf`.
