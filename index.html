@@ -2,9 +2,13 @@
 layout: default
 ---
 <section class="hero">
-  <h1>{{ site.author.name }}</h1>
-  {% if site.author.bio != "" %}<p class="bio">{% include bi.html en=site.author.bio zh=site.author.bio_zh %}</p>{% endif %}
-  <p class="links"><a href="https://github.com/{{ site.author.github }}">GitHub</a> · <a href="{{ site.author.linkedin }}">LinkedIn</a></p>
+  <div class="hero-text">
+    <h1>{{ site.author.name }}</h1>
+    {% if site.author.bio != "" %}<p class="bio">{% include bi.html en=site.author.bio zh=site.author.bio_zh %}</p>{% endif %}
+    <p class="links"><a href="https://github.com/{{ site.author.github }}">GitHub</a> · <a href="{{ site.author.linkedin }}">LinkedIn</a></p>
+  </div>
+  {% assign avatar = site.static_files | where: "path", "/assets/avatar.jpg" | first %}
+  {% if avatar %}<img class="avatar" src="{{ '/assets/avatar.jpg' | relative_url }}" alt="{{ site.author.name }}">{% endif %}
 </section>
 
 <h2 class="section-title">{% include bi.html en="Talks" zh="演講" %}</h2>
