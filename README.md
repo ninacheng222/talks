@@ -1,20 +1,17 @@
 # Talks
 
-Slides and info from my public talks. Site: https://ninacheng222.github.io/talks/
+Slides and notes from my public talks.
 
-## Add a talk
-1. Copy `_template/` to `sessions/YYYY-MM-event-topic/`.
-2. Edit `index.md`.
-3. Put the PDF in the same folder. Name it `slides.pdf`.
-4. Run `git push`. GitHub Pages rebuilds the site.
+**Browse the site: https://ninacheng222.github.io/talks/**
 
-## Stats
-- Views and downloads come from GoatCounter (`ninacheng222`).
-- A visitor click on "Download PDF" counts as one download.
-- To skip your own visits, run `localStorage.skipgc = 't'` in the browser console.
+## All talks
 
-## Preview locally
-```
-bundle install
-bundle exec jekyll serve --baseurl /talks
-```
+Click a title to open the talk page. Each page has the abstract, a PDF preview, and a download button.
+
+| Date | Talk | Event |
+| --- | --- | --- |
+| 2026-01-15 | [Example Talk](https://ninacheng222.github.io/talks/sessions/2026-01-example-talk/) | Example Meetup |
+
+## About me
+
+<!-- Add a short bio and links here. -->

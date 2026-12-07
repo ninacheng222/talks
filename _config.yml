@@ -5,6 +5,7 @@ baseurl: /talks
 goatcounter: ninacheng222
 exclude:
   - README.md
+  - MAINTAINING.md
   - Gemfile
   - Gemfile.lock
   - _template
