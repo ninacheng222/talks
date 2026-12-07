@@ -5,7 +5,7 @@ baseurl: /talks
 goatcounter: ninacheng222
 
 author:
-  name: Nina Cheng (ninacheng222)
+  name: Nina Cheng
   bio: "Hi, I'm Nina! ML engineer in LA · NLP, LLMs, MLOps, RecSys, Document AI. Delegating to agents so I have more time for lagree, yoga, cycling, golf & cats."
   bio_zh: "嗨，我是尼那！住在 LA 的 ML engineer，專長是 NLP、LLM、MLOps、RecSys、Document AI。沒在指揮 agent 做事的時候：lagree、瑜珈、騎車、打高爾夫、吸貓。"
   github: ninacheng222
