@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.abstract | default: site.description | strip_newlines | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% include goatcounter.html %}
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </header>
+  <main>{{ content }}</main>
+  <footer class="site-footer">
+    <a href="https://github.com/ninacheng222/talks">Source on GitHub</a>
+  </footer>
+  <script>
+    // Fetch a public GoatCounter count. Event paths may be stored with or without a leading slash.
+    function gcCount(path, el) {
+      var base = "https://{{ site.goatcounter }}.goatcounter.com/counter/";
+      var tries = [path];
+      if (path.charAt(0) !== "/") tries.push("/" + path);
+      (function next() {
+        if (!tries.length) { el.textContent = "0"; return; }
+        fetch(base + encodeURIComponent(tries.shift()) + ".json")
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { el.textContent = d.count; })
+          .catch(next);
+      })();
+    }
+  </script>
+</body>
+</html>

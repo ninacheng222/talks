@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign pdf_url = page.dir | append: page.pdf | relative_url %}
+<article class="talk">
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    {{ page.event }} · {{ page.date | date: "%Y-%m-%d" }}
+    {% if page.location %}· {{ page.location }}{% endif %}
+    {% if page.language %}· {{ page.language }}{% endif %}
+  </p>
+
+  {% if page.tags %}
+  <p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>
+  {% endif %}
+
+  <p class="stats">
+    <span><b id="views">–</b> views</span>
+    <span><b id="downloads">–</b> downloads</span>
+  </p>
+
+  <div class="content">{{ content }}</div>
+
+  {% if page.pdf %}
+  <p>
+    <a class="button" id="download" href="{{ pdf_url }}" download>Download PDF</a>
+  </p>
+  <object class="viewer" data="{{ pdf_url }}" type="application/pdf">
+    <p>Your browser cannot show the PDF. Use the download button.</p>
+  </object>
+  {% endif %}
+
+  {% if page.links %}
+  <h2>Links</h2>
+  <ul>
+    {% for l in page.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>
+
+<script>
+  (function () {
+    var slug = "{{ page.dir | split: '/' | last }}";
+    var btn = document.getElementById("download");
+    if (btn) btn.addEventListener("click", function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: "download/" + slug, title: "Download " + slug, event: true });
+      }
+    });
+    window.addEventListener("load", function () {
+      gcCount(location.pathname, document.getElementById("views"));
+      gcCount("download/" + slug, document.getElementById("downloads"));
+    });
+  })();
+</script>

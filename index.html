@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<h1>{{ site.title }}</h1>
+<p>{{ site.description }}</p>
+
+{% assign talks = site.pages | where: "layout", "talk" | sort: "date" | reverse %}
+<ul class="talk-list">
+  {% for t in talks %}
+  <li>
+    <a href="{{ t.url | relative_url }}">{{ t.title }}</a>
+    <div class="meta">{{ t.event }} · {{ t.date | date: "%Y-%m-%d" }}</div>
+  </li>
+  {% endfor %}
+</ul>

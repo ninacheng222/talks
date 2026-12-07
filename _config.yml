@@ -1,0 +1,10 @@
+title: Talks
+description: Slides and notes from my public talks.
+url: https://ninacheng222.github.io
+baseurl: /talks
+goatcounter: ninacheng222
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _template
