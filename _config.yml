@@ -6,7 +6,8 @@ goatcounter: ninacheng222
 
 author:
   name: ninacheng222
-  bio: ""          # One or two sentences. Leave empty to hide.
+  bio: ""          # English. One or two sentences. Leave empty to hide.
+  bio_zh: ""       # 繁體中文。留空則顯示英文。
   github: ninacheng222
 
 exclude:

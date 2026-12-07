@@ -3,12 +3,12 @@ layout: default
 ---
 {% assign pdf_url = page.dir | append: page.pdf | relative_url %}
 <article class="talk">
-  <a class="back" href="{{ '/' | relative_url }}">← All talks</a>
-  <h1>{{ page.title }}</h1>
+  <a class="back" href="{{ '/' | relative_url }}">{% include bi.html en="← All talks" zh="← 所有演講" %}</a>
+  <h1>{% include bi.html en=page.title zh=page.title_zh %}</h1>
   <p class="meta">
-    {{ page.event }} · {{ page.date | date: "%Y-%m-%d" }}
-    {% if page.location %}· {{ page.location }}{% endif %}
-    {% if page.language %}· {{ page.language }}{% endif %}
+    {% include bi.html en=page.event zh=page.event_zh %} · {{ page.date | date: "%Y-%m-%d" }}
+    {% if page.location %}· {% include bi.html en=page.location zh=page.location_zh %}{% endif %}
+    {% if page.language %}· {% include bi.html en=page.language zh=page.language_zh %}{% endif %}
   </p>
 
   {% if page.tags %}
@@ -16,25 +16,25 @@ layout: default
   {% endif %}
 
   <p class="stats">
-    <span class="pill"><b id="views">–</b> views</span>
-    <span class="pill"><b id="downloads">–</b> downloads</span>
+    <span class="pill"><b id="views">–</b> {% include bi.html en="views" zh="瀏覽" %}</span>
+    <span class="pill"><b id="downloads">–</b> {% include bi.html en="downloads" zh="下載" %}</span>
   </p>
 
   <div class="content">{{ content }}</div>
 
   {% if page.pdf %}
   <p>
-    <a class="button" id="download" href="{{ pdf_url }}" download>Download PDF</a>
+    <a class="button" id="download" href="{{ pdf_url }}" download>{% include bi.html en="Download PDF" zh="下載 PDF" %}</a>
   </p>
   <object class="viewer" data="{{ pdf_url }}" type="application/pdf">
-    <p>Your browser cannot show the PDF. Use the download button.</p>
+    <p>{% include bi.html en="Your browser cannot show the PDF. Use the download button." zh="瀏覽器無法顯示 PDF。請使用下載按鈕。" %}</p>
   </object>
   {% endif %}
 
   {% if page.links %}
-  <h2>Links</h2>
+  <h2>{% include bi.html en="Links" zh="相關連結" %}</h2>
   <ul>
-    {% for l in page.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}
+    {% for l in page.links %}<li><a href="{{ l.url }}">{% include bi.html en=l.name zh=l.name_zh %}</a></li>{% endfor %}
   </ul>
   {% endif %}
 </article>

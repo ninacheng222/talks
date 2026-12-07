@@ -1,22 +1,37 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.abstract | default: site.description | strip_newlines | escape }}">
+  <script>
+    // Language: ?lang=zh|en, then saved choice, then English.
+    (function () {
+      var q = new URLSearchParams(location.search).get("lang");
+      var l = q || localStorage.getItem("lang") || "en";
+      if (q) localStorage.setItem("lang", q === "zh" ? "zh" : "en");
+      document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   {% include goatcounter.html %}
 </head>
 <body>
   <header class="site-header">
     <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language / 切換語言">EN | 中文</button>
   </header>
   <main>{{ content }}</main>
   <footer class="site-footer">
-    <a href="https://github.com/ninacheng222/talks">Source on GitHub</a>
+    <a href="https://github.com/ninacheng222/talks">{% include bi.html en="Source on GitHub" zh="GitHub 原始碼" %}</a>
   </footer>
   <script>
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      var zh = document.documentElement.lang !== "zh-Hant";
+      document.documentElement.lang = zh ? "zh-Hant" : "en";
+      localStorage.setItem("lang", zh ? "zh" : "en");
+    });
     // Fetch a public GoatCounter count. Event paths may be stored with or without a leading slash.
     function gcCount(path, el) {
       var base = "https://{{ site.goatcounter }}.goatcounter.com/counter/";

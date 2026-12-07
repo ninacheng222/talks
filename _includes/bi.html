@@ -1,0 +1,5 @@
+{%- comment -%}
+Bilingual text. Usage: {% include bi.html en="Text" zh="文字" %}
+If zh is empty, the English text shows in both languages.
+{%- endcomment -%}
+<span data-lang="en">{{ include.en }}</span><span data-lang="zh">{{ include.zh | default: include.en }}</span>

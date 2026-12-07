@@ -3,18 +3,18 @@ layout: default
 ---
 <section class="hero">
   <h1>{{ site.author.name }}</h1>
-  {% if site.author.bio != "" %}<p class="bio">{{ site.author.bio }}</p>{% endif %}
-  <p class="links"><a href="https://github.com/{{ site.author.github }}">GitHub</a></p>
+  {% if site.author.bio != "" %}<p class="bio">{% include bi.html en=site.author.bio zh=site.author.bio_zh %}</p>{% endif %}
+  <p class="links"><a href="https://github.com/{{ site.author.github }}">GitHub</a> · <a href="{{ site.author.linkedin }}">LinkedIn</a></p>
 </section>
 
-<h2 class="section-title">Talks</h2>
+<h2 class="section-title">{% include bi.html en="Talks" zh="演講" %}</h2>
 {% assign talks = site.pages | where: "layout", "talk" | sort: "date" | reverse %}
 <div class="cards">
   {% for t in talks %}
   <a class="card" href="{{ t.url | relative_url }}">
     <span class="card-date">{{ t.date | date: "%Y-%m-%d" }}</span>
-    <span class="card-title">{{ t.title }}</span>
-    <span class="card-event">{{ t.event }}{% if t.location %} · {{ t.location }}{% endif %}</span>
+    <span class="card-title">{% include bi.html en=t.title zh=t.title_zh %}</span>
+    <span class="card-event">{% include bi.html en=t.event zh=t.event_zh %}{% if t.location %} · {% include bi.html en=t.location zh=t.location_zh %}{% endif %}</span>
     {% if t.tags %}<span class="tags">{% for tag in t.tags %}<span>{{ tag }}</span>{% endfor %}</span>{% endif %}
   </a>
   {% endfor %}
