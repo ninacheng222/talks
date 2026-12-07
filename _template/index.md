@@ -11,6 +11,8 @@ language: English
 language_zh: 英文
 tags: [tag1, tag2]
 pdf: slides.pdf
+# Optional. Add an English PDF. Then `pdf` is the Chinese PDF.
+# pdf_en: slides-en.pdf
 links:
   - name: Event page
     name_zh: 活動頁面

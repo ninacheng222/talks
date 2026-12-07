@@ -1,7 +1,12 @@
 ---
 layout: default
 ---
+{% comment %}
+  `pdf` is the Chinese slides, or the only slides.
+  `pdf_en` is optional. If set, English readers get it instead.
+{% endcomment %}
 {% assign pdf_url = page.dir | append: page.pdf | relative_url %}
+{% if page.pdf_en %}{% assign pdf_en_url = page.dir | append: page.pdf_en | relative_url %}{% else %}{% assign pdf_en_url = pdf_url %}{% endif %}
 <article class="talk">
   <a class="back" href="{{ '/' | relative_url }}">{% include bi.html en="← All talks" zh="← 所有演講" %}</a>
   <h1>{% include bi.html en=page.title zh=page.title_zh %}</h1>
@@ -23,12 +28,29 @@ layout: default
   <div class="content">{{ content }}</div>
 
   {% if page.pdf %}
+  {% if page.pdf_en %}
+  <p class="versions">
+    <a class="button download" href="{{ pdf_en_url }}" download>Download PDF (English)</a>
+    <a class="button download" href="{{ pdf_url }}" download>下載 PDF（中文版）</a>
+  </p>
+  <p class="versions">
+    <button type="button" class="tab active" data-target="viewer-en">English</button>
+    <button type="button" class="tab" data-target="viewer-zh">中文版</button>
+  </p>
+  <object class="viewer" id="viewer-en" data="{{ pdf_en_url }}" type="application/pdf">
+    <p>Your browser cannot show the PDF. Use the download button.</p>
+  </object>
+  <object class="viewer" id="viewer-zh" data="{{ pdf_url }}" type="application/pdf" hidden>
+    <p>瀏覽器無法顯示 PDF。請使用下載按鈕。</p>
+  </object>
+  {% else %}
   <p>
-    <a class="button" id="download" href="{{ pdf_url }}" download>{% include bi.html en="Download PDF" zh="下載 PDF" %}</a>
+    <a class="button download" href="{{ pdf_url }}" download>{% include bi.html en="Download PDF" zh="下載 PDF" %}</a>
   </p>
   <object class="viewer" data="{{ pdf_url }}" type="application/pdf">
     <p>{% include bi.html en="Your browser cannot show the PDF. Use the download button." zh="瀏覽器無法顯示 PDF。請使用下載按鈕。" %}</p>
   </object>
+  {% endif %}
   {% endif %}
 
   {% if page.links %}
@@ -42,11 +64,20 @@ layout: default
 <script>
   (function () {
     var slug = "{{ page.dir | split: '/' | last }}";
-    var btn = document.getElementById("download");
-    if (btn) btn.addEventListener("click", function () {
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: "download/" + slug, title: "Download " + slug, event: true });
-      }
+    document.querySelectorAll("button.tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        document.querySelectorAll("button.tab").forEach(function (o) {
+          o.classList.toggle("active", o === t);
+          document.getElementById(o.dataset.target).hidden = o !== t;
+        });
+      });
+    });
+    document.querySelectorAll("a.download").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: "download/" + slug, title: "Download " + slug, event: true });
+        }
+      });
     });
     window.addEventListener("load", function () {
       gcCount(location.pathname, document.getElementById("views"));

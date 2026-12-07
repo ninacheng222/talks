@@ -5,6 +5,7 @@ event: aitian
 event_zh: AI展
 date: 2026-11-10
 pdf: slides.pdf
+pdf_en: slides-en.pdf
 links:
   - name: Luma event page
     name_zh: Luma 活動頁面

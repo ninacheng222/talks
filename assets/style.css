@@ -59,3 +59,8 @@ html[lang="en"] [data-lang="zh"], html[lang="zh-Hant"] [data-lang="en"] { displa
 @media (max-width:600px) {
   .hero h1, .talk h1 { font-size:1.75rem; }
 }
+
+.versions { display:flex; flex-wrap:wrap; gap:.6rem; }
+.tab { font:inherit; padding:.35rem 1rem; border:1px solid var(--line); border-radius:999px; background:none; color:var(--muted); cursor:pointer; }
+.tab.active { color:var(--accent); border-color:var(--accent); }
+.viewer[hidden] { display:none; }
