@@ -1,15 +1,21 @@
 ---
 layout: default
 ---
-<h1>{{ site.title }}</h1>
-<p>{{ site.description }}</p>
+<section class="hero">
+  <h1>{{ site.author.name }}</h1>
+  {% if site.author.bio != "" %}<p class="bio">{{ site.author.bio }}</p>{% endif %}
+  <p class="links"><a href="https://github.com/{{ site.author.github }}">GitHub</a></p>
+</section>
 
+<h2 class="section-title">Talks</h2>
 {% assign talks = site.pages | where: "layout", "talk" | sort: "date" | reverse %}
-<ul class="talk-list">
+<div class="cards">
   {% for t in talks %}
-  <li>
-    <a href="{{ t.url | relative_url }}">{{ t.title }}</a>
-    <div class="meta">{{ t.event }} · {{ t.date | date: "%Y-%m-%d" }}</div>
-  </li>
+  <a class="card" href="{{ t.url | relative_url }}">
+    <span class="card-date">{{ t.date | date: "%Y-%m-%d" }}</span>
+    <span class="card-title">{{ t.title }}</span>
+    <span class="card-event">{{ t.event }}{% if t.location %} · {{ t.location }}{% endif %}</span>
+    {% if t.tags %}<span class="tags">{% for tag in t.tags %}<span>{{ tag }}</span>{% endfor %}</span>{% endif %}
+  </a>
   {% endfor %}
-</ul>
+</div>

@@ -3,6 +3,7 @@ layout: default
 ---
 {% assign pdf_url = page.dir | append: page.pdf | relative_url %}
 <article class="talk">
+  <a class="back" href="{{ '/' | relative_url }}">← All talks</a>
   <h1>{{ page.title }}</h1>
   <p class="meta">
     {{ page.event }} · {{ page.date | date: "%Y-%m-%d" }}
@@ -15,8 +16,8 @@ layout: default
   {% endif %}
 
   <p class="stats">
-    <span><b id="views">–</b> views</span>
-    <span><b id="downloads">–</b> downloads</span>
+    <span class="pill"><b id="views">–</b> views</span>
+    <span class="pill"><b id="downloads">–</b> downloads</span>
   </p>
 
   <div class="content">{{ content }}</div>

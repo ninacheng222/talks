@@ -3,9 +3,15 @@ description: Slides and notes from my public talks.
 url: https://ninacheng222.github.io
 baseurl: /talks
 goatcounter: ninacheng222
+
+author:
+  name: ninacheng222
+  bio: ""          # One or two sentences. Leave empty to hide.
+  github: ninacheng222
+
 exclude:
   - README.md
-  - MAINTAINING.md
+  - _template
+  - vendor
   - Gemfile
   - Gemfile.lock
-  - _template

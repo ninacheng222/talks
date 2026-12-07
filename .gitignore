@@ -1,6 +1,7 @@
-_site/
-.jekyll-cache/
-.sass-cache/
-Gemfile.lock
 .DS_Store
 CLAUDE.md
+Gemfile.lock
+_site/
+.jekyll-cache/
+vendor/
+.bundle/
