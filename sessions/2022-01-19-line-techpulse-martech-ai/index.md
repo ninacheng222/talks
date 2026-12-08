@@ -14,9 +14,9 @@ links:
 ---
 
 <div data-lang="en" markdown="1">
-This talk is one part of the LINE TECHPULSE session "AI Solutions of MarTech at LINE", which I shared with two colleagues. My part shows how data can help marketing teams find their most valuable customers. It moves from RFM modeling, which measures past customer value, to CLV modeling, which predicts future value. The resulting segments are both actionable and explainable. In an online ad campaign for LINE TRAVEL TW, they lifted CTR by 271% overall and by 635% among valuable customers. I close with how we centralize and automate MarTech solution pipelines so that every LINE service can reuse them.
+This is my part of “AI Solutions of MarTech at LINE,” a LINE TECHPULSE 2022 talk I presented with two colleagues. I explain how we used data to help marketing teams identify high-value customers. The talk moves from RFM modeling, which measures past customer value, to CLV modeling, which predicts future value. The models produce customer segments that marketers can easily interpret and use to plan strategy and run targeted campaigns. In an online ad campaign for LINE TRAVEL TW, the overall click-through rate (CTR) increased by 271%, and CTR among high-value customers increased by 635%. I close by explaining how our team built a centralized, automated MarTech solution that any LINE service can reuse.
 </div>
 
 <div data-lang="zh" markdown="1">
-這場是 LINE TECHPULSE「AI Solutions of MarTech at LINE」的一段，由我與兩位同事共同分享。我負責的部分談如何利用 Data 協助行銷團隊找出高價值客戶。內容從 RFM 模型（衡量客戶過去的價值）走到 CLV 模型（預測客戶未來的價值）。產出的客群名單可以直接拿來執行，也有很好的可解釋性。在 LINE TRAVEL TW 的線上廣告 Campaign 中，整體 CTR 提升 271%，高價值客戶的 CTR 提升 635%。最後說明團隊如何把 MarTech 解決方案流程集中並自動化，讓每個 LINE 服務都能重用。
+「AI Solutions of MarTech at LINE」是我與兩位同事在 LINE TECHPULSE 2022 的共同分享，本頁是我負責的部分。內容介紹如何利用 Data 協助行銷團隊找出高價值客戶。從 RFM 模型（衡量客戶過去的價值）談到 CLV 模型（預測客戶未來的價值）。產出的客群名單可以用來規劃行銷策略，不僅能直接執行，也有很好的可解釋性。在 LINE TRAVEL TW 的線上廣告 Campaign 中，整體 CTR 提升 271%，高價值客戶的 CTR 提升 635%。最後分享團隊如何建立集中且自動化的 MarTech 解決方案，讓每個 LINE 服務都能重用。
 </div>
